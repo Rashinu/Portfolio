@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murat Keskin | Full-Stack & AI Developer</title>
+<meta name="description" content="Murat Keskin — C#/.NET, Node.js ve yapay zeka araçları üzerine uzmanlaşmış Full-Stack & AI Developer.">
+<meta name="author" content="Murat Keskin">
+<meta property="og:title" content="Murat Keskin | Full-Stack & AI Developer">
+<meta property="og:description" content="C#/.NET, Node.js ve AI projeleri üzerine uzmanlaşmış Full-Stack Developer.">
+<meta property="og:image" content="profile.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Murat Keskin | Full-Stack & AI Developer">
+<meta name="twitter:description" content="C#/.NET, Node.js ve AI projeleri üzerine uzmanlaşmış Full-Stack Developer.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070d;
+  --surface:#0d1017;
+  --surface2:#131720;
+  --border:rgba(255,255,255,0.07);
+  --border-hover:rgba(56,189,248,0.3);
+  --accent:#38bdf8;
+  --accent2:#a78bfa;
+  --accent3:#34d399;
+  --text:#f0f4ff;
+  --muted:#8896b3;
+  --dim:#3d4f6e;
+  --radius:18px;
+  --max:1100px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;font-size:16px;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
+
+/* ── CANVAS ── */
+.geo{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.geo canvas{width:100%;height:100%;opacity:0.3;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(6,7,13,0.82);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:64px;display:flex;align-items:center;
+}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:800;
+  color:#fff;text-decoration:none;letter-spacing:0.3px;
+}
+.nav-logo span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-links a{
+  padding:7px 14px;border-radius:10px;color:var(--muted);font-size:13.5px;
+  font-weight:500;text-decoration:none;transition:all 0.2s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,0.06);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-lang{
+  padding:6px 14px;border-radius:10px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;
+  cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;letter-spacing:0.5px;
+}
+.nav-lang:hover{border-color:var(--accent);color:var(--accent);}
+.nav-cv{
+  padding:7px 18px;border-radius:10px;
+  background:linear-gradient(135deg,#0ea5e9,#7c3aed);
+  color:#fff;font-size:13px;font-weight:600;text-decoration:none;
+  transition:opacity 0.2s,transform 0.15s;
+}
+.nav-cv:hover{opacity:0.88;transform:translateY(-1px);}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;width:38px;height:38px;border-radius:9px;border:1px solid var(--border);
+  background:var(--surface);flex-direction:column;align-items:center;
+  justify-content:center;gap:5px;cursor:pointer;
+}
+.ham-line{width:17px;height:1.5px;background:var(--text);border-radius:2px;transition:all 0.3s;}
+.hamburger.open .ham-line:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open .ham-line:nth-child(2){opacity:0;}
+.hamburger.open .ham-line:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+/* MOBILE DRAWER */
+.mob-drawer{
+  display:none;position:fixed;inset:0;z-index:190;
+  background:rgba(6,7,13,0.99);padding:80px 28px 32px;
+  flex-direction:column;gap:6px;
+  transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.mob-drawer.open{transform:translateX(0);}
+.mob-drawer a{
+  display:block;padding:15px 18px;border-radius:12px;color:var(--muted);
+  font-size:16px;font-weight:500;text-decoration:none;border:1px solid transparent;
+  transition:all 0.2s;
+}
+.mob-drawer a:hover{color:var(--text);background:var(--surface);border-color:var(--border);}
+.mob-drawer-foot{margin-top:24px;display:flex;gap:10px;}
+.mob-drawer-foot a{flex:1;text-align:center;padding:13px;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;}
+.mob-lang-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);}
+.mob-cv-btn{background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff;}
+
+/* ── CONTAINER ── */
+.container{max-width:var(--max);margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+/* ── SECTION SHARED ── */
+section{padding:96px 0;}
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;color:var(--accent);
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;
+}
+.section-tag::before{content:'';width:28px;height:1.5px;background:var(--accent);}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:46px;font-weight:800;
+  line-height:1.08;letter-spacing:-0.5px;margin-bottom:16px;
+}
+.section-title span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:560px;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:64px;position:relative;overflow:hidden;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;
+  width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:30px;
+  background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);
+  font-size:13px;font-weight:600;color:#10b981;margin-bottom:28px;width:fit-content;
+}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:#10b981;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero-title{
+  font-family:'Syne',sans-serif;font-size:72px;font-weight:800;
+  line-height:1.02;letter-spacing:-2px;margin-bottom:24px;
+}
+.hero-title span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-desc{font-size:16.5px;color:var(--muted);line-height:1.85;margin-bottom:36px;max-width:520px;}
+.hero-desc strong{color:var(--text);font-weight:600;}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 28px;
+  background:linear-gradient(135deg,#0ea5e9,#7c3aed);border:none;border-radius:12px;
+  color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;
+  font-family:'Inter',sans-serif;transition:opacity 0.2s,transform 0.15s,box-shadow 0.2s;
+  box-shadow:0 4px 20px rgba(14,165,233,0.25);
+}
+.btn-primary:hover{opacity:0.9;transform:translateY(-2px);box-shadow:0 8px 30px rgba(14,165,233,0.35);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 28px;
+  background:transparent;border:1px solid var(--border-hover);border-radius:12px;
+  color:var(--text);font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;
+  font-family:'Inter',sans-serif;transition:all 0.2s;
+}
+.btn-secondary:hover{background:rgba(56,189,248,0.06);border-color:var(--accent);}
+.hero-socials{display:flex;gap:10px;margin-top:28px;}
+.hero-soc{
+  width:42px;height:42px;border-radius:10px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);
+  text-decoration:none;background:var(--surface);
+  transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.hero-soc svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.hero-soc:hover{color:var(--accent);border-color:var(--accent);background:rgba(56,189,248,0.08);transform:rotate(360deg);}
+
+/* HERO PHOTO */
+.hero-photo-wrap{display:flex;justify-content:center;align-items:center;position:relative;}
+.hero-photo-glow{
+  position:absolute;inset:-30px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-photo-ring{
+  width:380px;height:380px;border-radius:50%;
+  border:1.5px solid rgba(56,189,248,0.2);
+  padding:10px;position:relative;
+}
+.hero-photo-ring::before{
+  content:'';position:absolute;inset:-1px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 70%,rgba(56,189,248,0.4),transparent);
+  animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-photo{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:linear-gradient(135deg,#0d1628,#1a2340);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;}
+.hero-photo-initials{
+  display:none;
+  font-family:'Syne',sans-serif;font-size:80px;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-floating{
+  position:absolute;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:12px 16px;backdrop-filter:blur(10px);
+  display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.4);
+}
+.hero-floating-1{bottom:40px;left:-30px;}
+.hero-floating-2{top:30px;right:-20px;}
+.hf-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.hf-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.hf-label{font-size:11px;color:var(--muted);}
+.hf-value{font-size:13.5px;font-weight:700;color:var(--text);}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);max-width:var(--max);margin:0 auto;}
+
+/* ── ABOUT ── */
+#about .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.about-body{font-size:15.5px;color:var(--muted);line-height:1.95;}
+.about-body p{margin-bottom:18px;}
+.about-body p:last-child{margin-bottom:0;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px;}
+.astat{
+  padding:24px 20px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  transition:border-color 0.2s,transform 0.2s;
+}
+.astat:hover{border-color:var(--border-hover);transform:translateY(-2px);}
+.astat-n{
+  font-family:'Syne',sans-serif;font-size:36px;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:6px;
+}
+.astat-l{font-size:12px;color:var(--muted);letter-spacing:0.3px;}
+.about-skills-wrap{margin-top:32px;}
+.skills-title{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px;}
+.skill-bar-item{margin-bottom:14px;}
+.skill-bar-head{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13.5px;font-weight:500;}
+.skill-bar-head span:last-child{color:var(--accent);font-weight:600;}
+.skill-bar-bg{height:5px;background:var(--surface2);border-radius:4px;overflow:hidden;}
+.skill-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+
+/* ── SERVICES ── */
+#services{background:linear-gradient(180deg,transparent,rgba(56,189,248,0.02),transparent);}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px;}
+.srv{
+  padding:36px 32px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  position:relative;overflow:hidden;transition:all 0.3s;
+}
+.srv::after{
+  content:'';position:absolute;inset:0;border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(56,189,248,0.05),transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.srv:hover{border-color:var(--border-hover);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.3);}
+.srv:hover::after{opacity:1;}
+.srv-num{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(56,189,248,0.08);line-height:1;margin-bottom:20px;}
+.srv-icon-wrap{
+  width:52px;height:52px;border-radius:14px;
+  background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);
+  display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+}
+.srv-icon-wrap svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.srv-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:12px;letter-spacing:0.1px;}
+.srv-desc{font-size:14.5px;color:var(--muted);line-height:1.8;}
+
+/* ── PROJECTS ── */
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.proj{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  display:flex;flex-direction:column;transition:all 0.25s;
+  position:relative;overflow:hidden;
+}
+.proj::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.proj:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.35);}
+.proj:hover::before{transform:scaleX(1);}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.proj-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;}
+.proj-gh{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--dim);
+  text-decoration:none;transition:all 0.2s;background:var(--surface2);flex-shrink:0;
+}
+.proj-gh svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.proj-gh:hover{color:var(--accent);border-color:var(--accent);}
+.proj-type{font-size:11.5px;color:var(--accent2);font-weight:600;margin-bottom:12px;letter-spacing:0.3px;}
+.proj-desc{font-size:13.5px;color:var(--muted);line-height:1.8;flex:1;margin-bottom:20px;}
+.proj-foot{display:flex;gap:7px;flex-wrap:wrap;}
+.tag{
+  font-size:11.5px;padding:4px 11px;border-radius:7px;font-weight:500;
+  background:rgba(56,189,248,0.08);color:var(--accent);border:1px solid rgba(56,189,248,0.18);
+}
+.tag.node{background:rgba(52,211,153,0.08);color:var(--accent3);border-color:rgba(52,211,153,0.2);}
+.tag.ai{background:rgba(167,139,250,0.08);color:var(--accent2);border-color:rgba(167,139,250,0.2);}
+.tag.sql{background:rgba(251,191,36,0.08);color:#fbbf24;border-color:rgba(251,191,36,0.2);}
+
+/* ── TECH STACK ── */
+#techstack{background:linear-gradient(180deg,transparent,rgba(167,139,250,0.02),transparent);}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px;}
+.tech-card{
+  padding:28px 22px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;gap:18px;
+  transition:all 0.3s;cursor:default;position:relative;overflow:hidden;
+}
+.tech-card::before{
+  content:'';position:absolute;inset:0;border-radius:var(--radius);
+  background:radial-gradient(circle at 0% 50%,var(--tc-color,rgba(56,189,248,0.06)),transparent 70%);
+  opacity:0;transition:opacity 0.3s;
+}
+.tech-card:hover{border-color:var(--tc-border,rgba(56,189,248,0.35));transform:translateX(4px);box-shadow:0 6px 24px rgba(0,0,0,0.25);}
+.tech-card:hover::before{opacity:1;}
+.tech-icon{
+  width:50px;height:50px;border-radius:14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--tc-bg,rgba(56,189,248,0.1));border:1px solid var(--tc-border,rgba(56,189,248,0.2));
+}
+.tech-icon svg{width:24px;height:24px;fill:none;stroke:var(--tc-stroke,var(--accent));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.tech-name{font-size:14.5px;font-weight:700;color:#fff;letter-spacing:0.1px;}
+.tech-cat{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* ── CONTACT ── */
+.contact-inner{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;margin-top:56px;}
+.contact-tagline{font-size:17px;color:var(--muted);line-height:1.8;margin-bottom:36px;}
+.cinfo-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px;}
+.cinfo-icon{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.15);
+  display:flex;align-items:center;justify-content:center;
+}
+.cinfo-icon svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.cinfo-label{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cinfo-val{font-size:15px;color:var(--text);font-weight:500;}
+.contact-socials{display:flex;gap:10px;margin-top:36px;}
+.csoc{
+  width:46px;height:46px;border-radius:12px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);
+  text-decoration:none;background:var(--surface);transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.csoc svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.csoc:hover{color:var(--accent);border-color:var(--accent);background:rgba(56,189,248,0.08);transform:rotate(360deg);}
+
+/* FORM */
+.cform{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:36px;
+}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.fg label{font-size:12.5px;color:var(--muted);font-weight:500;}
+.fg input,.fg textarea{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:10px;padding:12px 16px;color:var(--text);
+  font-size:14.5px;font-family:'Inter',sans-serif;outline:none;resize:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.fg input:focus,.fg textarea:focus{border-color:var(--accent);background:rgba(56,189,248,0.03);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-foot{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap;}
+.form-msg{font-size:13.5px;font-weight:500;}
+.form-msg.success{color:var(--accent3);}
+.form-msg.error{color:#f87171;}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);padding:32px 0;
+  position:relative;z-index:1;
+}
+.footer-inner{
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:var(--max);margin:0 auto;padding:0 32px;
+}
+.footer-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--muted);}
+.footer-copy{font-size:13px;color:var(--dim);}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-size:13px;color:var(--dim);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--accent);}
+
+/* ── FADE IN ── */
+.fi{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .nav-links,.nav-right{display:none;}
+  .hamburger{display:flex;}
+  .mob-drawer{display:flex;}
+  .hero-inner{grid-template-columns:1fr;text-align:center;}
+  .hero-title{font-size:52px;}
+  .hero-desc{margin-left:auto;margin-right:auto;}
+  .hero-actions{justify-content:center;}
+  .hero-socials{justify-content:center;}
+  .hero-photo-wrap{order:-1;}
+  .hero-photo-ring{width:260px;height:260px;}
+  #about .about-inner{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .proj-grid{grid-template-columns:1fr 1fr;}
+  .tech-grid{grid-template-columns:1fr 1fr;}
+  .contact-inner{grid-template-columns:1fr;}
+  .section-title{font-size:36px;}
+  .projects-header{flex-direction:column;align-items:flex-start;gap:16px;}
+}
+@media(max-width:580px){
+  .container{padding:0 18px;}
+  .hero-title{font-size:40px;letter-spacing:-1px;}
+  .proj-grid,.tech-grid,.frow{grid-template-columns:1fr;}
+  section{padding:72px 0;}
+  .hero-photo-ring{width:220px;height:220px;}
+  .hero-photo-initials{font-size:60px;}
+  .footer-inner{flex-direction:column;gap:12px;text-align:center;}
+  .footer-links{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="geo"><canvas id="geo-canvas"></canvas></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Murat <span>Keskin</span></a>
+    <div class="nav-links">
+      <a href="#hero" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+      <a href="#about" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      <a href="#services" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+      <a href="#projects" data-tr="Projeler" data-en="Projects">Projeler</a>
+      <a href="#techstack" data-tr="Teknolojiler" data-en="Stack">Teknolojiler</a>
+      <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-lang" id="lang-btn" onclick="toggleLang()">EN</button>
+      <a href="MURAT KESKIN.pdf" download class="nav-cv" data-tr="CV İndir" data-en="Download CV">CV İndir</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleDrawer()">
+      <div class="ham-line"></div><div class="ham-line"></div><div class="ham-line"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mob-drawer" id="mob-drawer">
+  <a href="#hero" onclick="closeDrawer()" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+  <a href="#about" onclick="closeDrawer()" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+  <a href="#services" onclick="closeDrawer()" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+  <a href="#projects" onclick="closeDrawer()" data-tr="Projeler" data-en="Projects">Projeler</a>
+  <a href="#techstack" onclick="closeDrawer()" data-tr="Teknolojiler" data-en="Stack">Teknolojiler</a>
+  <a href="#contact" onclick="closeDrawer()" data-tr="İletişim" data-en="Contact">İletişim</a>
+  <div class="mob-drawer-foot">
+    <a class="mob-lang-btn" onclick="toggleLang();updateDrawerLang();" id="mob-lang-btn">🌐 EN'e Geç</a>
+    <a href="MURAT KESKIN.pdf" download class="mob-cv-btn" data-tr="CV İndir" data-en="Download CV">CV İndir</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span data-tr="Yeni Projelere Açığım" data-en="Available for new projects">Yeni Projelere Açığım</span>
+        </div>
+        <h1 class="hero-title" data-tr="Full-Stack<br>& <span>AI</span><br>Developer" data-en="Full-Stack<br>& <span>AI</span><br>Developer">Full-Stack<br>& <span>AI</span><br>Developer</h1>
+        <p class="hero-desc"
+          data-tr="2+ yıllık yazılım deneyimiyle <strong>backend sistemler</strong>, <strong>REST API</strong>'ler ve <strong>yapay zeka araçları</strong> üzerine uzmanlaşmış bir geliştiriciyim. C#/.NET ve Node.js ile ölçeklenebilir, temiz kod yazıyorum."
+          data-en="A developer with 2+ years of experience specializing in <strong>backend systems</strong>, <strong>REST APIs</strong>, and <strong>AI-powered tools</strong>. I write scalable, clean code using C#/.NET and Node.js.">
+          2+ yıllık yazılım deneyimiyle <strong>backend sistemler</strong>, <strong>REST API</strong>'ler ve <strong>yapay zeka araçları</strong> üzerine uzmanlaşmış bir geliştiriciyim. C#/.NET ve Node.js ile ölçeklenebilir, temiz kod yazıyorum.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary" data-tr="Projelerimi Gör" data-en="See My Projects">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M9 14l2 2 4-4"/></svg>
+            Projelerimi Gör
+          </a>
+          <a href="#contact" class="btn-secondary" data-tr="İletişime Geç" data-en="Get in Touch">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            İletişime Geç
+          </a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/Rashinu" target="_blank" class="hero-soc" title="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/murat-keskin-87b75028b/" target="_blank" class="hero-soc" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="mailto:muratberatkeskin@gmail.com" class="hero-soc" title="Email">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-glow"></div>
+        <div class="hero-photo-ring">
+          <div class="hero-photo">
+            <img id="hero-img" src="profile.jpg" alt="Murat Keskin"
+              onerror="this.style.display='none';document.getElementById('hero-initials').style.display='flex';">
+            <div class="hero-photo-initials" id="hero-initials">MK</div>
+          </div>
+        </div>
+        <div class="hero-floating hero-floating-1">
+          <div class="hf-icon" style="background:rgba(52,211,153,0.15);color:#34d399;">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <div>
+            <div class="hf-label">Backend</div>
+            <div class="hf-value">C# / .NET</div>
+          </div>
+        </div>
+        <div class="hero-floating hero-floating-2">
+          <div class="hf-icon" style="background:rgba(167,139,250,0.15);color:#a78bfa;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
+          </div>
+          <div>
+            <div class="hf-label">Specialty</div>
+            <div class="hf-value">AI & APIs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner fi">
+      <div>
+        <div class="section-tag" data-tr="Hakkımda" data-en="About Me">Hakkımda</div>
+        <h2 class="section-title" data-tr="Kod Yazan,<br><span>Sorun Çözen</span>" data-en="Writing Code,<br><span>Solving Problems</span>">Kod Yazan,<br><span>Sorun Çözen</span></h2>
+        <div class="about-body">
+          <p data-tr="Merhaba, ben Murat Keskin — backend geliştirme ve yapay zeka projeleri konusunda tutkulu bir yazılım geliştiricisiyim. C#/.NET, Node.js ve SQL kullanarak sağlam, ölçeklenebilir sistemler inşa ediyorum."
+             data-en="Hi, I'm Murat Keskin — a passionate software developer focused on backend development and AI-powered projects. I build robust, scalable systems using C#/.NET, Node.js, and SQL.">
+            Merhaba, ben Murat Keskin — backend geliştirme ve yapay zeka projeleri konusunda tutkulu bir yazılım geliştiricisiyim. C#/.NET, Node.js ve SQL kullanarak sağlam, ölçeklenebilir sistemler inşa ediyorum.
+          </p>
+          <p data-tr="REST API tasarımı, veritabanı optimizasyonu ve AI araç entegrasyonlarında geniş deneyimim var. Her projede SOLID prensiplerine uygun, test edilebilir ve bakımı kolay kod yazmayı öncelik olarak görüyorum."
+             data-en="I have extensive experience in REST API design, database optimization, and AI tool integrations. In every project, I prioritize writing testable and maintainable code following SOLID principles.">
+            REST API tasarımı, veritabanı optimizasyonu ve AI araç entegrasyonlarında geniş deneyimim var. Her projede SOLID prensiplerine uygun, test edilebilir ve bakımı kolay kod yazmayı öncelik olarak görüyorum.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="astat"><div class="astat-n">45+</div><div class="astat-l" data-tr="GitHub Repo" data-en="GitHub Repos">GitHub Repo</div></div>
+          <div class="astat"><div class="astat-n">6+</div><div class="astat-l" data-tr="Tamamlanan Proje" data-en="Completed Projects">Tamamlanan Proje</div></div>
+          <div class="astat"><div class="astat-n">2+</div><div class="astat-l" data-tr="Yıl Deneyim" data-en="Years Experience">Yıl Deneyim</div></div>
+          <div class="astat"><div class="astat-n">AI</div><div class="astat-l" data-tr="Odak Alanı" data-en="Focus Area">Odak Alanı</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-skills-wrap">
+          <div class="skills-title" data-tr="Teknik Yeterlilik" data-en="Technical Proficiency">Teknik Yeterlilik</div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-head"><span>.NET / C#</span><span>85%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-w="85"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-head"><span>Node.js</span><span>80%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-head"><span>JavaScript</span><span>75%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-w="75"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-head"><span>SQL</span><span>70%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-w="70"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-head"><span>REST API Design</span><span>88%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-w="88"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="fi" style="text-align:center;max-width:600px;margin:0 auto 0;">
+      <div class="section-tag" data-tr="Hizmetler" data-en="Services">Hizmetler</div>
+      <h2 class="section-title" data-tr="Neler <span>Yapıyorum</span>?" data-en="What Do <span>I Do</span>?">Neler <span>Yapıyorum</span>?</h2>
+      <p class="section-sub" style="margin:0 auto;" data-tr="Web projelerinizi hayata geçirmenize yardımcı olan kapsamlı hizmetler." data-en="Comprehensive services to help bring your web projects to life.">Web projelerinizi hayata geçirmenize yardımcı olan kapsamlı hizmetler.</p>
+    </div>
+    <div class="services-grid fi">
+      <div class="srv">
+        <div class="srv-num">01</div>
+        <div class="srv-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/><path d="M7 9l3 3-3 3"/><path d="M12 15h3"/></svg>
+        </div>
+        <div class="srv-title" data-tr="Backend Geliştirme" data-en="Backend Development">Backend Geliştirme</div>
+        <p class="srv-desc"
+          data-tr="C#/.NET ve Node.js kullanarak katmanlı mimari ve SOLID prensiplerine uygun, karmaşık iş mantığını yöneten sağlam backend sistemleri geliştiriyorum."
+          data-en="I build robust backend systems using C#/.NET and Node.js, following layered architecture and SOLID principles to handle complex business logic.">
+          C#/.NET ve Node.js kullanarak katmanlı mimari ve SOLID prensiplerine uygun, karmaşık iş mantığını yöneten sağlam backend sistemleri geliştiriyorum.</p>
+      </div>
+      <div class="srv">
+        <div class="srv-num">02</div>
+        <div class="srv-icon-wrap" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.2);">
+          <svg viewBox="0 0 24 24" style="stroke:#a78bfa"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/><circle cx="18" cy="7" r="3"/></svg>
+        </div>
+        <div class="srv-title" data-tr="REST API Tasarımı" data-en="REST API Design">REST API Tasarımı</div>
+        <p class="srv-desc"
+          data-tr="JWT kimlik doğrulama, rol tabanlı yetkilendirme ve Swagger dokümantasyonu içeren ölçeklenebilir, güvenli REST API'ler tasarlıyorum."
+          data-en="I design scalable, secure REST APIs with JWT authentication, role-based authorization, and full Swagger documentation.">
+          JWT kimlik doğrulama, rol tabanlı yetkilendirme ve Swagger dokümantasyonu içeren ölçeklenebilir, güvenli REST API'ler tasarlıyorum.</p>
+      </div>
+      <div class="srv">
+        <div class="srv-num">03</div>
+        <div class="srv-icon-wrap" style="background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.2);">
+          <svg viewBox="0 0 24 24" style="stroke:#34d399"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
+        </div>
+        <div class="srv-title" data-tr="AI & Otomasyon" data-en="AI & Automation">AI & Otomasyon</div>
+        <p class="srv-desc"
+          data-tr="OpenAI API entegrasyonları, akıllı veri işleme ve iş süreçlerini otomatize eden çözümler geliştiriyorum."
+          data-en="I develop OpenAI API integrations, intelligent data processing pipelines, and workflow automation solutions.">
+          OpenAI API entegrasyonları, akıllı veri işleme ve iş süreçlerini otomatize eden çözümler geliştiriyorum.</p>
+      </div>
+      <div class="srv">
+        <div class="srv-num">04</div>
+        <div class="srv-icon-wrap" style="background:rgba(251,191,36,0.1);border-color:rgba(251,191,36,0.2);">
+          <svg viewBox="0 0 24 24" style="stroke:#fbbf24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="srv-title" data-tr="Frontend Geliştirme" data-en="Frontend Development">Frontend Geliştirme</div>
+        <p class="srv-desc"
+          data-tr="HTML, CSS ve JavaScript ile modern, responsive arayüzler oluşturuyorum. Performans ve erişilebilirliğe önem veriyorum."
+          data-en="I create modern, responsive interfaces with HTML, CSS, and JavaScript, focusing on performance and accessibility.">
+          HTML, CSS ve JavaScript ile modern, responsive arayüzler oluşturuyorum. Performans ve erişilebilirliğe önem veriyorum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="projects-header fi">
+      <div>
+        <div class="section-tag" data-tr="Projeler" data-en="Projects">Projeler</div>
+        <h2 class="section-title" data-tr="Öne Çıkan <span>Çalışmalar</span>" data-en="Featured <span>Work</span>">Öne Çıkan <span>Çalışmalar</span></h2>
+      </div>
+      <a href="https://github.com/Rashinu" target="_blank" class="btn-secondary" style="font-size:13.5px;padding:11px 22px;" data-tr="Tüm Projeler →" data-en="All Projects →">Tüm Projeler →</a>
+    </div>
+    <div class="proj-grid fi">
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-name">INF CRM</div>
+          <a href="https://github.com/Rashinu" target="_blank" class="proj-gh"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        </div>
+        <div class="proj-type" data-tr="Kurumsal CRM Sistemi" data-en="Enterprise CRM System">Kurumsal CRM Sistemi</div>
+        <p class="proj-desc" data-tr="Kullanıcı ve iş süreçlerini merkezi panelden yönetmek için geliştirildi. Katmanlı .NET mimarisi, Entity Framework ve role-based access control uygulandı." data-en="Built to manage users and business processes from a central dashboard using layered .NET architecture, Entity Framework, and role-based access control.">Kullanıcı ve iş süreçlerini merkezi panelden yönetmek için geliştirildi. Katmanlı .NET mimarisi, Entity Framework ve role-based access control uygulandı.</p>
+        <div class="proj-foot"><span class="tag">.NET</span><span class="tag" style="background:rgba(56,189,248,0.06);color:var(--dim);border-color:transparent;">Backend</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-name">Mini Ecommerce API</div>
+          <a href="https://github.com/Rashinu" target="_blank" class="proj-gh"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        </div>
+        <div class="proj-type" data-tr="REST API Backend" data-en="REST API Backend">REST API Backend</div>
+        <p class="proj-desc" data-tr="Ürün kataloğu, sepet ve sipariş akışını kapsayan e-ticaret API'si. JWT auth, middleware hata yönetimi ve Swagger dokümantasyonu içeriyor." data-en="E-commerce API covering product catalog, cart, and order flow with JWT auth, middleware error handling, and Swagger docs.">Ürün kataloğu, sepet ve sipariş akışını kapsayan e-ticaret API'si. JWT auth, middleware hata yönetimi ve Swagger dokümantasyonu içeriyor.</p>
+        <div class="proj-foot"><span class="tag node">Node.js</span><span class="tag" style="background:rgba(56,189,248,0.06);color:var(--dim);border-color:transparent;">REST API</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-name">Listifty AI</div>
+          <a href="https://github.com/Rashinu" target="_blank" class="proj-gh"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        </div>
+        <div class="proj-type" data-tr="AI Görev Asistanı" data-en="AI Task Assistant">AI Görev Asistanı</div>
+        <p class="proj-desc" data-tr="Kullanıcıların doğal dil ile görev oluşturduğu AI asistanı. OpenAI API ile akıllı öneri sistemi ve otomatik kategorizasyon." data-en="An AI assistant where users create tasks with natural language, powered by OpenAI API with smart suggestions and auto-categorization.">Kullanıcıların doğal dil ile görev oluşturduğu AI asistanı. OpenAI API ile akıllı öneri sistemi ve otomatik kategorizasyon.</p>
+        <div class="proj-foot"><span class="tag ai">AI</span><span class="tag" style="background:rgba(56,189,248,0.06);color:var(--dim);border-color:transparent;">Otomasyon</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-name">Node SQL Inventory</div>
+          <a href="https://github.com/Rashinu" target="_blank" class="proj-gh"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        </div>
+        <div class="proj-type" data-tr="Stok Yönetim Sistemi" data-en="Inventory Management">Stok Yönetim Sistemi</div>
+        <p class="proj-desc" data-tr="Depo ve stok takibi için Node.js + SQL Server ile geliştirildi. Ürün giriş-çıkış takibi, düşük stok uyarıları ve raporlama." data-en="Built with Node.js + SQL Server for warehouse tracking with product in/out records, low-stock alerts, and reporting.">Depo ve stok takibi için Node.js + SQL Server ile geliştirildi. Ürün giriş-çıkış takibi, düşük stok uyarıları ve raporlama.</p>
+        <div class="proj-foot"><span class="tag sql">SQL</span><span class="tag node">Node.js</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-name">Weather App</div>
+          <a href="https://github.com/Rashinu/Weather---App" target="_blank" class="proj-gh"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        </div>
+        <div class="proj-type" data-tr="Hava Durumu Uygulaması" data-en="Weather Application">Hava Durumu Uygulaması</div>
+        <p class="proj-desc" data-tr="OpenWeather API ile şehre göre anlık hava, 5 günlük tahmin ve hissedilen sıcaklık. Vanilla JS ile sıfırdan geliştirildi." data-en="Real-time weather by city using OpenWeather API — current conditions, 5-day forecast, feels-like temp. Built from scratch with Vanilla JS.">OpenWeather API ile şehre göre anlık hava, 5 günlük tahmin ve hissedilen sıcaklık. Vanilla JS ile sıfırdan geliştirildi.</p>
+        <div class="proj-foot"><span class="tag">JavaScript</span><span class="tag" style="background:rgba(56,189,248,0.06);color:var(--dim);border-color:transparent;">API</span></div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head">
+          <div class="proj-name">Pixel Art Generator</div>
+          <a href="https://github.com/Rashinu/Pixel-Art-Generator---App" target="_blank" class="proj-gh"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        </div>
+        <div class="proj-type" data-tr="Canvas Çizim Aracı" data-en="Canvas Drawing Tool">Canvas Çizim Aracı</div>
+        <p class="proj-desc" data-tr="HTML Canvas API ile pixel çizim uygulaması. Renk paleti, grid boyutu seçimi, silgi modu ve görseli pixel sanatına dönüştürme." data-en="Pixel drawing app with the Canvas API — color palette, grid sizing, eraser mode, and image-to-pixel-art conversion.">HTML Canvas API ile pixel çizim uygulaması. Renk paleti, grid boyutu seçimi, silgi modu ve görseli pixel sanatına dönüştürme.</p>
+        <div class="proj-foot"><span class="tag">JavaScript</span><span class="tag" style="background:rgba(56,189,248,0.06);color:var(--dim);border-color:transparent;">Canvas</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section id="techstack">
+  <div class="container">
+    <div class="fi" style="text-align:center;max-width:560px;margin:0 auto 0;">
+      <div class="section-tag" data-tr="Teknolojiler" data-en="Tech Stack">Teknolojiler</div>
+      <h2 class="section-title" data-tr="Kullandığım <span>Araçlar</span>" data-en="My <span>Toolkit</span>">Kullandığım <span>Araçlar</span></h2>
+    </div>
+    <div class="tech-grid fi">
+      <div class="tech-card" style="--tc-bg:rgba(130,80,255,0.12);--tc-border:rgba(130,80,255,0.35);--tc-stroke:#a78bfa;--tc-color:rgba(130,80,255,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div class="tech-info"><div class="tech-name">C# / .NET</div><div class="tech-cat">Backend Framework</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(52,211,153,0.12);--tc-border:rgba(52,211,153,0.35);--tc-stroke:#34d399;--tc-color:rgba(52,211,153,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg></div>
+        <div class="tech-info"><div class="tech-name">Node.js</div><div class="tech-cat">JavaScript Runtime</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(251,191,36,0.12);--tc-border:rgba(251,191,36,0.35);--tc-stroke:#fbbf24;--tc-color:rgba(251,191,36,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 17c.5 1.5 2 2 3 2 1.5 0 3-.8 3-2.5V11h-2v5.3c0 .7-.4 1.2-1 1.2s-1.3-.5-1.5-1l-1.5 1z"/><path d="M16 11h-2l2.5 3-2.5 3h2l2.5-3-2.5-3z"/></svg></div>
+        <div class="tech-info"><div class="tech-name">JavaScript</div><div class="tech-cat">Language</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(56,189,248,0.12);--tc-border:rgba(56,189,248,0.35);--tc-stroke:#38bdf8;--tc-color:rgba(56,189,248,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v4c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 9v4c0 1.66 4.03 3 9 3s9-1.34 9-3V9"/><path d="M3 13v4c0 1.66 4.03 3 9 3s9-1.34 9-3v-4"/></svg></div>
+        <div class="tech-info"><div class="tech-name">SQL</div><div class="tech-cat">Database</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(56,189,248,0.12);--tc-border:rgba(56,189,248,0.35);--tc-stroke:#38bdf8;--tc-color:rgba(56,189,248,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/><circle cx="18" cy="7" r="3"/></svg></div>
+        <div class="tech-info"><div class="tech-name">REST API</div><div class="tech-cat">Architecture</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(167,139,250,0.12);--tc-border:rgba(167,139,250,0.35);--tc-stroke:#a78bfa;--tc-color:rgba(167,139,250,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V7"/><circle cx="12" cy="5" r="2"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg></div>
+        <div class="tech-info"><div class="tech-name">AI / Automation</div><div class="tech-cat">Specialization</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(251,113,36,0.12);--tc-border:rgba(251,113,36,0.35);--tc-stroke:#fb7124;--tc-color:rgba(251,113,36,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg></div>
+        <div class="tech-info"><div class="tech-name">Git / GitHub</div><div class="tech-cat">Version Control</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(239,68,68,0.12);--tc-border:rgba(239,68,68,0.35);--tc-stroke:#f87171;--tc-color:rgba(239,68,68,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M8.5 21s-1.5-.5 2-1.5c4-1 6.5-.5 6.5-.5s-1 .5-4 1c-3.5.6-4.5 1-4.5 1z"/><path d="M7.5 18.5s-1.5-.5 2-1c4-.6 7-.2 7-.2s-1 .3-4 .8c-3.5.6-5 .4-5 .4z"/><path d="M11.5 2s2 1 1 3c-1 2-3 3-3 5 0 2 2 3.5 2 3.5s-3.5-2-3.5-4.5c0-2.5 2-4 3-5C12 3 11.5 2 11.5 2z"/><path d="M14.5 16s4 -1 4 2H6s0-3 4-2"/></svg></div>
+        <div class="tech-info"><div class="tech-name">Java</div><div class="tech-cat">Language</div></div>
+      </div>
+      <div class="tech-card" style="--tc-bg:rgba(249,115,22,0.12);--tc-border:rgba(249,115,22,0.35);--tc-stroke:#f97316;--tc-color:rgba(249,115,22,0.08);">
+        <div class="tech-icon"><svg viewBox="0 0 24 24"><path d="M4 3l1.5 16L12 21l6.5-2L20 3H4z"/><path d="M8 8h8l-.5 6-3.5 1-3.5-1-.2-3h2l.1 1.5 1.6.4 1.6-.4.2-2.5H7.8L7.5 8z"/></svg></div>
+        <div class="tech-info"><div class="tech-name">HTML / CSS</div><div class="tech-cat">Frontend</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="fi" style="max-width:580px;">
+      <div class="section-tag" data-tr="İletişim" data-en="Contact">İletişim</div>
+      <h2 class="section-title" data-tr="Birlikte <span>Çalışalım</span>" data-en="Let's <span>Work Together</span>">Birlikte <span>Çalışalım</span></h2>
+      <p class="section-sub" data-tr="Yeni bir proje mi var? Fikir mi geliştiriyorsun? Yazmaktan çekinme." data-en="New project? Developing an idea? Don't hesitate to reach out.">Yeni bir proje mi var? Fikir mi geliştiriyorsun? Yazmaktan çekinme.</p>
+    </div>
+    <div class="contact-inner fi">
+      <div class="contact-info">
+        <p class="contact-tagline" data-tr="Freelance çalışmaya, tam zamanlı fırsatlara veya ilginç projelere her zaman açığım." data-en="I'm always open to freelance work, full-time opportunities, or interesting projects.">Freelance çalışmaya, tam zamanlı fırsatlara veya ilginç projelere her zaman açığım.</p>
+        <div class="cinfo-item">
+          <div class="cinfo-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="cinfo-label" data-tr="E-Posta" data-en="Email">E-Posta</div><div class="cinfo-val">muratberatkeskin@gmail.com</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="cinfo-label" data-tr="Konum" data-en="Location">Konum</div><div class="cinfo-val">Antalya, Türkiye</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg></div>
+          <div><div class="cinfo-label">GitHub</div><div class="cinfo-val">github.com/Rashinu</div></div>
+        </div>
+        <div class="contact-socials">
+          <a href="https://github.com/Rashinu" target="_blank" class="csoc" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+          <a href="https://www.linkedin.com/in/murat-keskin-87b75028b/" target="_blank" class="csoc" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+          <a href="mailto:muratberatkeskin@gmail.com" class="csoc" title="Email"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+        </div>
+      </div>
+      <div class="cform">
+        <form id="contact-form" onsubmit="submitForm(event)">
+          <div class="frow">
+            <div class="fg"><label data-tr="Ad Soyad" data-en="Full Name">Ad Soyad</label><input type="text" name="name" placeholder="Adınız" required></div>
+            <div class="fg"><label data-tr="E-posta" data-en="Email">E-posta</label><input type="email" name="email" placeholder="email@example.com" required></div>
+          </div>
+          <div class="fg"><label data-tr="Konu" data-en="Subject">Konu</label><input type="text" name="subject" data-tr-placeholder="Proje teklifi, iş birliği..." data-en-placeholder="Project proposal, collaboration..." placeholder="Proje teklifi, iş birliği..."></div>
+          <div class="fg"><label data-tr="Mesaj" data-en="Message">Mesaj</label><textarea rows="5" name="message" data-tr-placeholder="Mesajınızı yazın..." data-en-placeholder="Write your message..." placeholder="Mesajınızı yazın..." required></textarea></div>
+          <div class="form-foot">
+            <button type="submit" class="btn-primary" id="btn-send" style="font-size:14.5px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span data-tr="Mesaj Gönder" data-en="Send Message">Mesaj Gönder</span>
+            </button>
+            <span id="form-msg" class="form-msg"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">MK</div>
+    <div class="footer-copy" data-tr="© 2025 Murat Keskin. Tüm haklar saklıdır." data-en="© 2025 Murat Keskin. All rights reserved.">© 2025 Murat Keskin. Tüm haklar saklıdır.</div>
+    <div class="footer-links">
+      <a href="#hero" data-tr="Yukarı" data-en="Top">Yukarı</a>
+      <a href="https://github.com/Rashinu" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/murat-keskin-87b75028b/" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CANVAS ───────────────────────────────────────────────────────────────────
+const canvas = document.getElementById('geo-canvas');
+const ctx = canvas.getContext('2d');
+let pts = [];
+function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+function initPts(){
+  pts=[];
+  for(let i=0;i<70;i++) pts.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
+}
+function drawGeo(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>canvas.width)p.vx*=-1; if(p.y<0||p.y>canvas.height)p.vy*=-1; });
+  for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<200){ ctx.beginPath(); ctx.strokeStyle=`rgba(56,189,248,${.4*(1-d/200)})`; ctx.lineWidth=.6; ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke(); }
+  }
+  requestAnimationFrame(drawGeo);
+}
+resize(); initPts(); drawGeo();
+window.addEventListener('resize',()=>{ resize(); initPts(); });
+
+// ── FADE IN ──────────────────────────────────────────────────────────────────
+const obs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); }),{threshold:0.06});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+// hero visible immediately
+document.querySelector('#hero').classList.add('vis');
+
+// ── SKILL BARS ──────────────────────────────────────────────────────────────
+const barObs = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.querySelectorAll('.skill-bar-fill').forEach(b=>{ b.style.width=b.getAttribute('data-w')+'%'; }); barObs.unobserve(e.target); }
+}),{threshold:0.2});
+const aboutSection = document.getElementById('about');
+if(aboutSection) barObs.observe(aboutSection);
+
+// ── ACTIVE NAV ───────────────────────────────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-120) cur=s.id; });
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+
+// ── LANGUAGE ─────────────────────────────────────────────────────────────────
+let currentLang = 'tr';
+function toggleLang(){
+  currentLang = currentLang==='tr'?'en':'tr';
+  document.getElementById('lang-btn').textContent = currentLang==='tr'?'EN':'TR';
+  applyLang();
+}
+function applyLang(){
+  const attr='data-'+currentLang;
+  document.querySelectorAll('['+attr+']').forEach(el=>{
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') return;
+    const val=el.getAttribute(attr);
+    if(val.includes('<')){ el.innerHTML=val; } else { el.textContent=val; }
+  });
+  document.querySelectorAll('textarea,input').forEach(el=>{
+    const ph=el.getAttribute('data-'+currentLang+'-placeholder');
+    if(ph) el.placeholder=ph;
+  });
+}
+function updateDrawerLang(){
+  const btn=document.getElementById('mob-lang-btn');
+  if(btn) btn.textContent = currentLang==='tr'?'🌐 EN\'e Geç':'🌐 TR\'ye Geç';
+}
+
+// ── MOBILE DRAWER ─────────────────────────────────────────────────────────────
+function toggleDrawer(){
+  const d=document.getElementById('mob-drawer');
+  const h=document.getElementById('hamburger');
+  const open=d.classList.contains('open');
+  d.classList.toggle('open',!open); h.classList.toggle('open',!open);
+  document.body.style.overflow=open?'':'hidden';
+}
+function closeDrawer(){
+  document.getElementById('mob-drawer').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ── CONTACT FORM ─────────────────────────────────────────────────────────────
+async function submitForm(e){
+  e.preventDefault();
+  const btn=document.getElementById('btn-send');
+  const msg=document.getElementById('form-msg');
+  const form=document.getElementById('contact-form');
+  btn.disabled=true;
+  btn.querySelector('span').textContent=currentLang==='tr'?'Gönderiliyor...':'Sending...';
+  msg.textContent=''; msg.className='form-msg';
+  try{
+    const res=await fetch('https://formspree.io/f/YOUR_FORM_ID',{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(res.ok){ msg.textContent=currentLang==='tr'?'✓ Mesajınız iletildi!':'✓ Message sent!'; msg.className='form-msg success'; form.reset(); }
+    else throw new Error();
+  }catch{
+    msg.textContent=currentLang==='tr'?'✗ Hata oluştu, tekrar dene.':'✗ Error occurred, please retry.';
+    msg.className='form-msg error';
+  }finally{
+    btn.disabled=false;
+    btn.querySelector('span').textContent=currentLang==='tr'?'Mesaj Gönder':'Send Message';
+  }
+}
+
+</script>
+</body>
+</html>
